@@ -63,15 +63,14 @@ export default function CustomerTable({
 
             <td className="px-3 py-2">
             <div className="flex flex-col md:flex-row gap-2">
+              
              <Link
                  href={`/customers/${customer.id}`}
                  className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
                   View
              </Link>
 
-              {/* <button className="bg-blue-500 text-white px-2 py-1 rounded">
-                Edit
-              </button> */}
+              
 
               <Link
                  href={`/customers/edit/${customer.id}`}

@@ -3,7 +3,7 @@ export default function EmptyState() {
     <div className="text-center py-10">
 
       <h2 className="text-xl font-semibold text-gray-500">
-        No Customers Data Found 
+          Customers Data  Not Found 
       </h2>
 
     </div>
