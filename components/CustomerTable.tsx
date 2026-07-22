@@ -69,9 +69,15 @@ export default function CustomerTable({
                   View
              </Link>
 
-              <button className="bg-blue-500 text-white px-2 py-1 rounded">
+              {/* <button className="bg-blue-500 text-white px-2 py-1 rounded">
                 Edit
-              </button>
+              </button> */}
+
+              <Link
+                 href={`/customers/edit/${customer.id}`}
+                 className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">
+                Edit
+              </Link>
             </div>
             </td>
 

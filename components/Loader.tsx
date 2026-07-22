@@ -3,7 +3,7 @@ export default function Loader() {
     <div className="flex justify-center py-10">
 
       <p className="text-lg font-semibold">
-        Loading........................
+        Loading.........!
       </p>
 
     </div>
