@@ -54,7 +54,7 @@ export default function CustomerForm({
         ...customer,
         ...data,
       });
-
+      
       toast.success("Customer Updated Successfully");
 
     } else {
