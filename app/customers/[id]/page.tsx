@@ -13,7 +13,7 @@ export default async function CustomerDetailsPage({
 
   const { id } = await params;
 
-  const customer = getCustomerById(Number(id));
+const customer = await getCustomerById(Number(id));
 
   if (!customer) {
     return (

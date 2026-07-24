@@ -1,30 +1,44 @@
-import { customers } from "@/data/customers";
 import { Customer } from "@/types/customer";
 
-export const getCustomers = (): Customer[] => {
-  return customers;
-};
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
-export const getCustomerById = (
+export async function getCustomerById(
   id: number
-): Customer | undefined => {
-  return customers.find((c) => c.id === id);
-};
-
-export const addCustomer = (
-  customer: Customer
-): void => {
-  customers.push(customer);
-};
-
-export const updateCustomer = (
-  updatedCustomer: Customer
-): void => {
-  const index = customers.findIndex(
-    (c) => c.id === updatedCustomer.id
+): Promise<Customer | null> {
+  const res = await fetch(
+    `${BASE_URL}/api/customers/${id}`,
+    {
+      cache: "no-store",
+    }
   );
 
-  if (index !== -1) {
-    customers[index] = updatedCustomer;
+  if (!res.ok) {
+    return null;
   }
-};
+
+  return await res.json();
+}
+
+export async function updateCustomer(
+  customer: Customer
+) {
+  const res = await fetch(
+    `${BASE_URL}/api/customers/${customer.id}`,
+    {
+      method: "PUT",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify(customer),
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to update customer");
+  }
+
+  return await res.json();
+}

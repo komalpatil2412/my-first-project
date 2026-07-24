@@ -5,18 +5,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 
-
 import { Customer } from "@/types/customer";
 import {
   customerSchema,
   CustomerFormData,
 } from "@/lib/customerSchema";
-
-import {
-  getCustomers,
-  addCustomer,
-  updateCustomer,
-} from "@/services/customerService";
 
 type CustomerFormProps = {
   title: string;
@@ -36,6 +29,7 @@ export default function CustomerForm({
     formState: { errors },
   } = useForm<CustomerFormData>({
     resolver: zodResolver(customerSchema),
+
     defaultValues: {
       name: customer?.name || "",
       email: customer?.email || "",
@@ -45,47 +39,87 @@ export default function CustomerForm({
     },
   });
 
- const onSubmit = (data: CustomerFormData) => {
+ const onSubmit = async (data: CustomerFormData) => {
+
   try {
 
     if (customer) {
 
-      updateCustomer({
-        ...customer,
-        ...data,
-      });
-      
-      toast.success("Customer Updated Successfully");
+      const response = await fetch(
+        `/api/customers/${customer.id}`,
+        {
+          method: "PUT",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify(data),
+        }
+      );
+
+
+      if (!response.ok) {
+        throw new Error("Failed to update customer");
+      }
+
+
+      toast.success(
+        "Customer Updated Successfully"
+      );
+
 
     } else {
 
-      const customers = getCustomers();
 
-      const newCustomer: Customer = {
-        id:
-          customers.length > 0
-            ? Math.max(...customers.map((c) => c.id)) + 1
-            : 1,
+      const response = await fetch(
+        "/api/customers",
+        {
+          method: "POST",
 
-        ...data,
-      };
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-      addCustomer(newCustomer);
+          body: JSON.stringify(data),
 
-      toast.success("Customer Added Successfully");
+        }
+      );
+
+
+      if (!response.ok) {
+        throw new Error("Failed to add customer");
+      }
+
+
+      toast.success(
+        "Customer Added Successfully"
+      );
+
     }
 
     router.push("/customers");
 
+    router.refresh();
+
+
   } catch (error) {
+
 
     console.error(error);
 
-    toast.error("Something went wrong.");
+
+    toast.error(
+      "Something went wrong."
+    );
+
+
   }
+
 };
 
   return (
+
     <div className="w-full max-w-xl mx-auto bg-white shadow-md rounded-lg p-4 md:p-6">
 
       <h2 className="text-2xl font-bold mb-6">
@@ -96,8 +130,6 @@ export default function CustomerForm({
         className="space-y-4"
         onSubmit={handleSubmit(onSubmit)}
       >
-
-        
 
         <div>
 
@@ -119,8 +151,6 @@ export default function CustomerForm({
 
         </div>
 
-        
-
         <div>
 
           <label className="block mb-1 font-medium">
@@ -140,8 +170,6 @@ export default function CustomerForm({
           )}
 
         </div>
-
-        
 
         <div>
 
@@ -163,8 +191,6 @@ export default function CustomerForm({
 
         </div>
 
-        
-
         <div>
 
           <label className="block mb-1 font-medium">
@@ -184,8 +210,6 @@ export default function CustomerForm({
 
         </div>
 
-        
-
         <div>
 
           <label className="block mb-1 font-medium">
@@ -203,6 +227,7 @@ export default function CustomerForm({
             <option value="Inactive">
               Inactive
             </option>
+
           </select>
 
           {errors.status && (
@@ -225,5 +250,6 @@ export default function CustomerForm({
       </form>
 
     </div>
+
   );
 }
